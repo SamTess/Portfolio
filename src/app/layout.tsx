@@ -13,24 +13,24 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const description = "Portfolio de Samuel Tesson, étudiant à Epitech Nantes et ingénieur logiciel full stack (Angular, .NET, Oracle), passionné de cybersécurité.";
+const description = "Portfolio de Samuel Tesson, cybersecurity engineer orienté bas niveau, réseau et cloud (eBPF, Go, mTLS). Étudiant à Epitech Nantes et en MSc Cybersecurity à Heriot-Watt University.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://samtess.github.io"),
-  title: "Samuel Tesson - Portfolio",
+  title: "Samuel Tesson - Cybersecurity Engineer",
   description,
   openGraph: {
     type: "website",
     url: "/",
     siteName: "Samuel Tesson",
-    title: "Samuel Tesson - Portfolio",
+    title: "Samuel Tesson - Cybersecurity Engineer",
     description,
     locale: "fr_FR",
     images: [{ url: "/logo.png" }],
   },
   twitter: {
     card: "summary",
-    title: "Samuel Tesson - Portfolio",
+    title: "Samuel Tesson - Cybersecurity Engineer",
     description,
     images: ["/logo.png"],
   },

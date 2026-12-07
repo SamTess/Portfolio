@@ -21,6 +21,25 @@ export interface Education {
 
 export const educationList: Education[] = [
   {
+    id: "heriot-watt",
+    degree: {
+      fr: "MSc Computer Science for Cybersecurity",
+      en: "MSc Computer Science for Cybersecurity"
+    },
+    school: {
+      fr: "Heriot-Watt University • Édimbourg",
+      en: "Heriot-Watt University • Edinburgh"
+    },
+    period: {
+      fr: "Depuis 2026",
+      en: "Since 2026"
+    },
+    description: {
+      fr: "Master certifié par le NCSC (GCHQ), en parallèle de la 4ᵉ année à Epitech",
+      en: "Master's degree certified by the NCSC (GCHQ), alongside the 4th year at Epitech"
+    }
+  },
+  {
     id: "1",
     degree: {
       fr: "Expert en Technologies de l'Information & Ingénierie Logicielle",

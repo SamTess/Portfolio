@@ -35,9 +35,10 @@ export default function Home() {
   ];
 
   const skillGroups = [
-    { title: t.skills.frontend, skills: ["Angular", "TypeScript", "JavaScript", "HTML", "SCSS", "PrimeNG", "React", "Next.js"] },
-    { title: t.skills.backend, skills: [".NET 8", "C#", "C", "C++", "Java 21", "Spring Boot", "Node.js", "Oracle", "MySQL", "SQL Server", "PostgreSQL"] },
-    { title: t.skills.tools, skills: ["Git", "Docker", "Jenkins", "Ansible", "Unix", "IIS", "VS Code", "GitHub", "Visual Studio"] },
+    { title: t.skills.lowLevel, skills: ["C", "C++", "Go", "eBPF", "ETW", "Linux", "Bash", "PowerShell"] },
+    { title: t.skills.network, skills: ["TCP/IP", "Sockets", "gRPC", "mTLS", "Wireshark", "Nmap", "Burp Suite", "Metasploit", "OWASP Top 10", "Active Directory"] },
+    { title: t.skills.cloud, skills: ["Docker", "Kubernetes", "Terraform", "Ansible", "Jenkins", "ClickHouse", "Observability", "Git"] },
+    { title: t.skills.apps, skills: ["Angular", "TypeScript", "React", "Next.js", ".NET 8", "C#", "Java 21", "Spring Boot", "Oracle", "PostgreSQL"] },
   ];
 
   return (
@@ -167,7 +168,7 @@ export default function Home() {
                 ))}
               </div>
               <div className="border-t border-border bg-secondary/60 px-5 py-3 font-mono text-xs text-muted-foreground">
-                Angular · .NET 8 · Oracle 12c
+                Go · eBPF · gRPC · ClickHouse
               </div>
             </Card>
           </motion.div>
@@ -197,7 +198,7 @@ export default function Home() {
         </Section>
 
         <Section id="skills" title={t.skills.title}>
-          <div className="grid gap-10 sm:grid-cols-3">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {skillGroups.map((group) => (
               <div key={group.title}>
                 <h3 className="text-sm font-medium">{group.title}</h3>

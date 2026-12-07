@@ -21,6 +21,35 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    id: "as24",
+    role: {
+      fr: "Software Engineer - Stage",
+      en: "Software Engineer - Internship"
+    },
+    company: {
+      fr: "AS 24 • Saint-Herblain",
+      en: "AS 24 • Saint-Herblain"
+    },
+    period: {
+      fr: "Avr 2026 - Août 2026",
+      en: "April 2026 - August 2026"
+    },
+    description: {
+      fr: [
+        "Participation à tout le cycle de développement, avec un focus sur la sécurité applicative, l'amélioration continue et la supervision",
+        "Développement de nouvelles fonctionnalités et déploiement rapide de correctifs pour résoudre des incidents en production",
+        "Refactorisation du code pour améliorer la maintenabilité et réduire la dette technique",
+        "Mise en place d'une solution d'observabilité de bout en bout pour le portail client : suivi des performances, de la santé du système et détection proactive des incidents"
+      ],
+      en: [
+        "Contributed to the full software development lifecycle, focusing on application security, continuous improvement and system monitoring",
+        "Developed new application features and rapidly deployed hotfixes to resolve production incidents",
+        "Refactored code to improve maintainability and reduce technical debt",
+        "Set up an end-to-end observability solution for the customer portal to track application performance, monitor system health and proactively identify issues"
+      ]
+    }
+  },
+  {
     id: "1",
     role: {
       fr: "Ingénieur Logiciel - PAMOA",

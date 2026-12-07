@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Card } from "@/components/ui/card";
 import { Experience } from "@/data/experiences";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { cn } from "@/lib/utils";
 
 interface EntryHeaderProps {
   logo?: string;
@@ -47,7 +48,7 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
         subtitle={experience.company[language]}
         period={experience.period[language]}
       />
-      <ul className="list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-foreground/30 sm:ml-16">
+      <ul className={cn("list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-foreground/30", experience.logo && "sm:ml-16")}>
         {experience.description[language].map((item, index) => (
           <li key={index}>{item}</li>
         ))}
