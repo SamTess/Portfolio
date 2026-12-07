@@ -13,7 +13,6 @@ import { experiences } from "@/data/experiences";
 import { educationList } from "@/data/education";
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageToggle } from '@/components/LanguageToggle';
-import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -40,13 +39,15 @@ export default function Home() {
       <nav className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b border-border">
         <div className="container mx-auto px-4 py-4">
           <div className="flex justify-between items-center">
-            <motion.h1
+            <motion.a
+              href="#"
+              aria-label="Samuel Tesson"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent"
             >
               ST
-            </motion.h1>
+            </motion.a>
 
             {/* Desktop Navigation */}
             <motion.div
@@ -129,12 +130,12 @@ export default function Home() {
           className="max-w-4xl mx-auto text-center"
         >
           <motion.div variants={fadeInUp} className="mb-8">
-            <h2 className="text-5xl md:text-7xl font-bold mb-4">
+            <h1 className="text-5xl md:text-7xl font-bold mb-4">
               {t.hero.greeting}{" "}
               <span className="bg-gradient-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
                 Samuel Tesson
               </span>
-            </h2>
+            </h1>
             <p className="text-xl md:text-2xl text-muted-foreground">
               {language === 'fr' ? (
                 <>
@@ -165,17 +166,17 @@ export default function Home() {
 
           <motion.div variants={fadeInUp} className="flex gap-4 justify-center">
             <Button variant="ghost" size="icon" asChild>
-              <a href="https://github.com/SamTess" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/SamTess" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <Github className="w-5 h-5" />
               </a>
             </Button>
             <Button variant="ghost" size="icon" asChild>
-              <a href="https://linkedin.com/in/samuel-tesson" target="_blank" rel="noopener noreferrer">
+              <a href="https://linkedin.com/in/samuel-tesson" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <Linkedin className="w-5 h-5" />
               </a>
             </Button>
             <Button variant="ghost" size="icon" asChild>
-              <a href="mailto:samuel.tesson@epitech.eu">
+              <a href="mailto:samuel.tesson@epitech.eu" aria-label="Email">
                 <Mail className="w-5 h-5" />
               </a>
             </Button>
@@ -471,12 +472,12 @@ export default function Home() {
 
                 <div className="flex justify-center gap-4">
                   <Button variant="outline" size="icon" asChild>
-                    <a href="https://github.com/SamTess" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/SamTess" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                       <Github className="w-5 h-5" />
                     </a>
                   </Button>
                   <Button variant="outline" size="icon" asChild>
-                    <a href="https://linkedin.com/in/samuel-tesson" target="_blank" rel="noopener noreferrer">
+                    <a href="https://linkedin.com/in/samuel-tesson" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                       <Linkedin className="w-5 h-5" />
                     </a>
                   </Button>
@@ -490,7 +491,8 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-border">
         <div className="container mx-auto px-4 py-8">
-          <div className="text-center text-muted-foreground">
+          {/* year is computed at build time on the static export, so it can differ from the client's */}
+          <div className="text-center text-muted-foreground" suppressHydrationWarning>
             {language === 'fr'
                 ? `© ${new Date().getFullYear()} Samuel Tesson. Tous droits réservés.`
                 : `© ${new Date().getFullYear()} Samuel Tesson. All rights reserved.`

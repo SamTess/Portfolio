@@ -4,7 +4,6 @@ export interface Translations {
     experience: string;
     projects: string;
     contact: string;
-    cybersecurity: string;
   };
   hero: {
     greeting: string;
@@ -53,8 +52,7 @@ export const translations: Record<'fr' | 'en', Translations> = {
       about: "À propos",
       experience: "Expérience",
       projects: "Projets",
-      contact: "Contact",
-      cybersecurity: "Cybersécurité"
+      contact: "Contact"
     },
     hero: {
       greeting: "Salut, je suis",
@@ -101,8 +99,7 @@ export const translations: Record<'fr' | 'en', Translations> = {
       about: "About",
       experience: "Experience",
       projects: "Projects",
-      contact: "Contact",
-      cybersecurity: "Cybersecurity"
+      contact: "Contact"
     },
     hero: {
       greeting: "Hi, I'm",

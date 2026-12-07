@@ -30,14 +30,13 @@ Open [http://localhost:3000](http://localhost:3000) 🎉
 - ✅ SEO optimized
 
 ### 📄 Sections
-- ✅ **Hero** - Introduction with hidden link to cybersecurity
+- ✅ **Hero** - Introduction
 - ✅ **About** - Personal description
 - ✅ **Skills** - Frontend, Backend, Tools (tabs)
 - ✅ **Experience** - With company logos
 - ✅ **Education** - With school logos
 - ✅ **Projects** - Extensible system with filters
 - ✅ **Contact** - Social links and email
-- ✅ **Cybersecurity** - Dedicated section with HTB walkthroughs (easter egg)
 
 ### 🎨 Design
 - ✅ Company and school logos in cards
@@ -45,11 +44,6 @@ Open [http://localhost:3000](http://localhost:3000) 🎉
 - ✅ Framer Motion animations
 - ✅ shadcn/ui components
 - ✅ Lucide React icons
-
-### 🔐 Easter Eggs
-- ✅ Hidden "Cybersecurity" link in Hero title
-- ✅ Cybersecurity section accessible via `/cybersecurity`
-- ✅ HackTheBox walkthrough system
 
 ## 🎯 Quick Customization
 
@@ -138,7 +132,6 @@ Replace `public/cv.pdf` with your CV
 
 ### Features
 - **i18n**: Custom multilingual system (FR/EN)
-- **Markdown**: HTB walkthroughs support
 - **Images**: Next.js Image with optimization
 
 ## 📁 Project Structure
@@ -154,20 +147,14 @@ portfolio/
 │   │       ├── epitech.jpeg
 │   │       ├── ionis.png          # To be added
 │   │       └── universite-nantes.png # To be added
-│   └── walkthroughs/               # HTB Markdown files
-│       └── *.md
 ├── src/
 │   ├── app/
 │   │   ├── page.tsx               # Home page
 │   │   ├── layout.tsx             # Global layout
-│   │   ├── globals.css            # Global styles
-│   │   └── cybersecurity/         # Cybersecurity section
-│   │       ├── page.tsx
-│   │       └── walkthrough/[id]/
+│   │   └── globals.css            # Global styles
 │   ├── components/
 │   │   ├── ui/                    # shadcn/ui components
 │   │   ├── LanguageToggle.tsx     # FR/EN toggle
-│   │   ├── HTBProfileCard.tsx     # HTB profile card
 │   │   ├── ProjectCard.tsx
 │   │   ├── ExperienceCard.tsx
 │   │   └── EducationCard.tsx
@@ -177,9 +164,7 @@ portfolio/
 │   │   ├── translations.ts        # FR/EN translations
 │   │   ├── projects.ts            # Your projects
 │   │   ├── experiences.ts         # Your experiences
-│   │   ├── education.ts           # Your education
-│   │   ├── cybersecurity.ts       # Cyber data
-│   │   └── walkthroughs-metadata.ts # HTB metadata
+│   │   └── education.ts           # Your education
 │   └── lib/
 │       └── utils.ts               # Utilities
 ├── GUIDE_*.md                     # Customization guides
@@ -211,25 +196,6 @@ export const translations = {
 ```
 
 See [GUIDE_MULTILINGUE.md](./GUIDE_MULTILINGUE.md) for more details.
-
-## 🔐 Cybersecurity Section
-
-### Access
-- Direct URL: `/cybersecurity`
-- Easter egg: Click on "Cybersecurity" in the Hero title
-
-### Features
-- ✅ HackTheBox profile
-- ✅ Statistics and badges
-- ✅ Walkthrough list
-- ✅ Markdown rendering of solutions
-
-### Add a walkthrough
-1. Create a `.md` file in `/public/walkthroughs/`
-2. Add metadata in `/src/data/walkthroughs-metadata.ts`
-3. Use the provided template
-
-See [GUIDE_WALKTHROUGHS_AJOUT.md](./GUIDE_WALKTHROUGHS_AJOUT.md)
 
 ## 🚀 Deployment
 
