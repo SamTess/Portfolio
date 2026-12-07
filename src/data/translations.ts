@@ -6,8 +6,10 @@ export interface Translations {
     contact: string;
   };
   hero: {
-    greeting: string;
+    eyebrow: string;
     role: string;
+    highlight: string;
+    figures: { value: string; label: string }[];
     downloadCV: string;
     contactMe: string;
   };
@@ -55,9 +57,14 @@ export const translations: Record<'fr' | 'en', Translations> = {
       contact: "Contact"
     },
     hero: {
-      greeting: "Salut, je suis",
-      role: "Ingénieur Logiciel • Étudiant Epitech • Développeur Full Stack",
-      downloadCV: "Télécharger CV",
+      eyebrow: "Étudiant en 3ᵉ année · Epitech Nantes",
+      role: "Software & Cybersecurity Engineer. Je conçois des applications web full stack avec Angular, .NET et Oracle.",
+      highlight: "Projet phare · PAMOA",
+      figures: [
+        { value: "+30 %", label: "de temps gagné pour l'équipe pilotage" },
+        { value: "150 000+", label: "jours-hommes suivis sur le projet ULIS" }
+      ],
+      downloadCV: "Télécharger le CV",
       contactMe: "Me contacter"
     },
     about: {
@@ -72,14 +79,14 @@ export const translations: Record<'fr' | 'en', Translations> = {
       tools: "Outils & DevOps"
     },
     experience: {
-      title: "Expérience Professionnelle"
+      title: "Expérience professionnelle"
     },
     education: {
       title: "Formation"
     },
     projects: {
       title: "Projets",
-      description: "Découvrez une sélection de mes projets récents. Chaque projet représente un défi unique et une opportunité d'apprentissage.",
+      description: "Projets professionnels et projets Epitech : web full stack, réseau, rendu 3D en C++",
       featured: "À la une",
       code: "Code",
       demo: "Démo",
@@ -87,7 +94,7 @@ export const translations: Record<'fr' | 'en', Translations> = {
     },
     contact: {
       title: "Travaillons ensemble",
-      subtitle: "Vous avez un projet en tête ? N'hésitez pas à me contacter !"
+      subtitle: "Vous avez un projet en tête ? Écrivez-moi"
     },
     footer: {
       rights: "Tous droits réservés.",
@@ -102,10 +109,15 @@ export const translations: Record<'fr' | 'en', Translations> = {
       contact: "Contact"
     },
     hero: {
-      greeting: "Hi, I'm",
-      role: "Software Engineer • Epitech Student • Full Stack Developer",
+      eyebrow: "3rd year student · Epitech Nantes",
+      role: "Software & Cybersecurity Engineer. I build full stack web applications with Angular, .NET and Oracle.",
+      highlight: "Featured project · PAMOA",
+      figures: [
+        { value: "+30%", label: "time saved for the steering team" },
+        { value: "150,000+", label: "man-days tracked on the ULIS project" }
+      ],
       downloadCV: "Download CV",
-      contactMe: "Contact Me"
+      contactMe: "Contact me"
     },
     about: {
       title: "About Me",
@@ -119,22 +131,22 @@ export const translations: Record<'fr' | 'en', Translations> = {
       tools: "Tools & DevOps"
     },
     experience: {
-      title: "Professional Experience"
+      title: "Professional experience"
     },
     education: {
       title: "Education"
     },
     projects: {
       title: "Projects",
-      description: "Discover a selection of my recent projects. Each project represents a unique challenge and a learning opportunity.",
+      description: "Professional and Epitech projects: full stack web, networking, 3D rendering in C++",
       featured: "Featured",
       code: "Code",
       demo: "Demo",
       modifyFile: "Edit projects file"
     },
     contact: {
-      title: "Let's Work Together",
-      subtitle: "Have a project in mind? Feel free to contact me!"
+      title: "Let's work together",
+      subtitle: "Have a project in mind? Write to me"
     },
     footer: {
       rights: "All rights reserved.",

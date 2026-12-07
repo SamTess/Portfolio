@@ -1,505 +1,259 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Download, ExternalLink, Code2, Briefcase, GraduationCap, Award, Menu } from "lucide-react";
+import { motion, MotionConfig } from "framer-motion";
+import { Github, Linkedin, Mail, Download, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Section } from "@/components/Section";
+import { ExperienceCard } from "@/components/ExperienceCard";
+import { EducationCard } from "@/components/EducationCard";
+import { ProjectCard } from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
 import { experiences } from "@/data/experiences";
 import { educationList } from "@/data/education";
-import { useLanguage } from '@/contexts/LanguageContext';
-import { LanguageToggle } from '@/components/LanguageToggle';
-import Image from "next/image";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { LanguageToggle } from "@/components/LanguageToggle";
 import { useState } from "react";
 
-export default function Home() {
-  const { t, language } = useLanguage();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const fadeInUp = {
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.5 }
-  };
+const GITHUB_URL = "https://github.com/SamTess";
+const LINKEDIN_URL = "https://linkedin.com/in/samuel-tesson";
+const EMAIL = "samuel.tesson@epitech.eu";
 
-  const staggerContainer = {
-    animate: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
+export default function Home() {
+  const { t } = useLanguage();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navLinks = [
+    { id: "about", label: t.nav.about },
+    { id: "experience", label: t.nav.experience },
+    { id: "projects", label: t.nav.projects },
+    { id: "skills", label: t.skills.title },
+    { id: "education", label: t.education.title },
+    { id: "contact", label: t.nav.contact },
+  ];
+
+  const skillGroups = [
+    { title: t.skills.frontend, skills: ["Angular", "TypeScript", "JavaScript", "HTML", "SCSS", "PrimeNG", "React", "Next.js"] },
+    { title: t.skills.backend, skills: [".NET 8", "C#", "C", "C++", "Java 21", "Spring Boot", "Node.js", "Oracle", "MySQL", "SQL Server", "PostgreSQL"] },
+    { title: t.skills.tools, skills: ["Git", "Docker", "Jenkins", "Ansible", "Unix", "IIS", "VS Code", "GitHub", "Visual Studio"] },
+  ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-secondary/20">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b border-border">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex justify-between items-center">
-            <motion.a
-              href="#"
-              aria-label="Samuel Tesson"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent"
-            >
-              ST
-            </motion.a>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-background">
+        {/* Navigation */}
+        <nav className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+          <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+            <a href="#" className="flex items-center gap-2 font-medium">
+              <span className="size-2 rounded-full bg-brand" aria-hidden />
+              Samuel Tesson
+            </a>
 
             {/* Desktop Navigation */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="hidden md:flex gap-4 items-center"
-            >
-              <LanguageToggle />
-              <Button variant="ghost" asChild>
-                <a href="#about">{t.nav.about}</a>
-              </Button>
-              <Button variant="ghost" asChild>
-                <a href="#experience">{t.nav.experience}</a>
-              </Button>
-              <Button variant="ghost" asChild>
-                <a href="#projects">{t.nav.projects}</a>
-              </Button>
-              <Button variant="ghost" asChild>
-                <a href="#contact">{t.nav.contact}</a>
-              </Button>
-            </motion.div>
+            <div className="hidden items-center gap-1 lg:flex">
+              {navLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <div className="ml-3 flex items-center gap-1">
+                <Button variant="ghost" size="icon" asChild>
+                  <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <Github className="size-4" />
+                  </a>
+                </Button>
+                <Button variant="ghost" size="icon" asChild>
+                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <Linkedin className="size-4" />
+                  </a>
+                </Button>
+                <LanguageToggle />
+              </div>
+            </div>
 
             {/* Mobile Navigation */}
-            <div className="flex md:hidden items-center gap-2">
+            <div className="flex items-center gap-2 lg:hidden">
               <LanguageToggle />
               <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon">
-                    <Menu className="h-5 w-5" />
+                  <Button variant="ghost" size="icon" aria-label="Menu">
+                    <Menu className="size-5" />
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-[250px]">
-                  <div className="flex flex-col gap-4 mt-8">
-                    <Button
-                      variant="ghost"
-                      asChild
-                      className="justify-start"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      <a href="#about">{t.nav.about}</a>
+                <SheetContent side="right" className="w-[260px] px-4">
+                  <SheetTitle className="sr-only">Menu</SheetTitle>
+                  <div className="mt-12 flex flex-col gap-1">
+                    {navLinks.map((link) => (
+                      <a
+                        key={link.id}
+                        href={`#${link.id}`}
+                        onClick={() => setIsMenuOpen(false)}
+                        className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex gap-1 border-t border-border px-1 pt-4">
+                    <Button variant="ghost" size="icon" asChild>
+                      <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <Github className="size-4" />
+                      </a>
                     </Button>
-                    <Button
-                      variant="ghost"
-                      asChild
-                      className="justify-start"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      <a href="#experience">{t.nav.experience}</a>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      asChild
-                      className="justify-start"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      <a href="#projects">{t.nav.projects}</a>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      asChild
-                      className="justify-start"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      <a href="#contact">{t.nav.contact}</a>
+                    <Button variant="ghost" size="icon" asChild>
+                      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <Linkedin className="size-4" />
+                      </a>
                     </Button>
                   </div>
                 </SheetContent>
               </Sheet>
             </div>
           </div>
-        </div>
-      </nav>
+        </nav>
 
-      {/* Hero Section */}
-      <section className="container mx-auto px-4 py-20 md:py-32">
-        <motion.div
-          initial="initial"
-          animate="animate"
-          variants={staggerContainer}
-          className="max-w-4xl mx-auto text-center"
-        >
-          <motion.div variants={fadeInUp} className="mb-8">
-            <h1 className="text-5xl md:text-7xl font-bold mb-4">
-              {t.hero.greeting}{" "}
-              <span className="bg-gradient-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
+        {/* Hero */}
+        <header className="mx-auto max-w-5xl px-6 pt-16 pb-20 md:pt-28 md:pb-28">
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]"
+          >
+            <div>
+              <p className="font-mono text-sm text-muted-foreground">{t.hero.eyebrow}</p>
+              <h1 className="mt-4 text-5xl font-medium leading-[1.05] tracking-[-0.03em] md:text-7xl">
                 Samuel Tesson
-              </span>
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground">
-              {language === 'fr' ? (
-                <>
-                  Étudiant - Software & Cybersecurity Engineer
-                </>
-              ) : (
-                <>
-                  Student - Software & Cybersecurity Engineer
-                </>
-              )}
-            </p>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="flex gap-4 justify-center mb-8">
-            <Button asChild size="lg" className="gap-2">
-              <a href="/cv.pdf" download>
-                <Download className="w-4 h-4" />
-                {t.hero.downloadCV}
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="gap-2">
-              <a href="#contact">
-                <Mail className="w-4 h-4" />
-                {t.hero.contactMe}
-              </a>
-            </Button>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="flex gap-4 justify-center">
-            <Button variant="ghost" size="icon" asChild>
-              <a href="https://github.com/SamTess" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <Github className="w-5 h-5" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <a href="https://linkedin.com/in/samuel-tesson" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <a href="mailto:samuel.tesson@epitech.eu" aria-label="Email">
-                <Mail className="w-5 h-5" />
-              </a>
-            </Button>
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl font-bold mb-12 text-center">{t.about.title}</h2>
-          <div className="max-w-3xl mx-auto">
-            <Card>
-              <CardContent className="pt-6">
-                <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                  {t.about.description1}
-                </p>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  {t.about.description2}
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Skills Section */}
-      <section className="container mx-auto px-4 py-20 bg-secondary/10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl font-bold mb-12 text-center flex items-center justify-center gap-2">
-            <Award className="w-8 h-8" />
-            {t.skills.title}
-          </h2>
-
-          <Tabs defaultValue="frontend" className="max-w-4xl mx-auto">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="frontend">{t.skills.frontend}</TabsTrigger>
-              <TabsTrigger value="backend">{t.skills.backend}</TabsTrigger>
-              <TabsTrigger value="tools">{t.skills.tools}</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="frontend" className="mt-6">
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="flex flex-wrap gap-2">
-                    {["Angular", "TypeScript", "JavaScript", "HTML", "SCSS", "PrimeNG", "React", "Next.js"].map((skill) => (
-                      <Badge key={skill} variant="secondary" className="text-base py-2 px-4">
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="backend" className="mt-6">
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="flex flex-wrap gap-2">
-                    {[".NET 8", "C#", "C", "C++", "Java 21", "Spring Boot", "Node.js", "Oracle", "MySQL", "SQL Server", "PostgreSQL"].map((skill) => (
-                      <Badge key={skill} variant="secondary" className="text-base py-2 px-4">
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="tools" className="mt-6">
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="flex flex-wrap gap-2">
-                    {["Git", "Docker", "Jenkins", "Ansible", "Unix", "IIS", "VS Code", "GitHub", "Visual Studio"].map((skill) => (
-                      <Badge key={skill} variant="secondary" className="text-base py-2 px-4">
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
-        </motion.div>
-      </section>
-
-      {/* Experience Section */}
-      <section id="experience" className="container mx-auto px-4 py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl font-bold mb-12 text-center flex items-center justify-center gap-2">
-            <Briefcase className="w-8 h-8" />
-            {t.experience.title}
-          </h2>
-
-          <div className="max-w-4xl mx-auto space-y-6">
-            {experiences.map((exp) => (
-              <Card key={exp.id} className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
-                    <div className="flex items-start gap-4 flex-1">
-                      {exp.logo && (
-                        <div className="flex-shrink-0">
-                          <Image
-                            src={exp.logo}
-                            alt={exp.company[language]}
-                            width={60}
-                            height={60}
-                            className="rounded-lg object-contain bg-white p-2"
-                          />
-                        </div>
-                      )}
-                      <div className="flex-1">
-                        <CardTitle className="text-xl md:text-2xl">{exp.role[language]}</CardTitle>
-                        <CardDescription className="text-base mt-1">{exp.company[language]}</CardDescription>
-                      </div>
-                    </div>
-                    <Badge variant="outline" className="flex-shrink-0 self-start">{exp.period[language]}</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2 text-muted-foreground">
-                    {exp.description[language].map((item, index) => (
-                      <li key={index}>• {item}</li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Education Section */}
-      <section className="container mx-auto px-4 py-20 bg-secondary/10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl font-bold mb-12 text-center flex items-center justify-center gap-2">
-            <GraduationCap className="w-8 h-8" />
-            {t.education.title}
-          </h2>
-
-          <div className="max-w-4xl mx-auto space-y-6">
-            {educationList.map((edu) => (
-              <Card key={edu.id}>
-                <CardHeader>
-                  <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
-                    <div className="flex items-start gap-4 flex-1">
-                      {edu.logo && (
-                        <div className="flex-shrink-0">
-                          <Image
-                            src={edu.logo}
-                            alt={edu.school[language]}
-                            width={60}
-                            height={60}
-                            className="rounded-lg object-contain bg-white p-2"
-                          />
-                        </div>
-                      )}
-                      <div className="flex-1">
-                        <CardTitle className="text-xl md:text-2xl">{edu.degree[language]}</CardTitle>
-                        <CardDescription className="text-base mt-1">{edu.school[language]}</CardDescription>
-                      </div>
-                    </div>
-                    <Badge variant="outline" className="flex-shrink-0 self-start">{edu.period[language]}</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    {edu.description[language]}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="container mx-auto px-4 py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl font-bold mb-4 text-center flex items-center justify-center gap-2">
-            <Code2 className="w-8 h-8" />
-            {t.projects.title}
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            {t.projects.description}
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <Card className="h-full hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                  <CardHeader>
-                    <div className="flex justify-between items-start mb-2">
-                      <CardTitle className="text-xl">{project.title[language]}</CardTitle>
-                      {project.featured && (
-                        <Badge variant="default">{t.projects.featured}</Badge>
-                      )}
-                    </div>
-                    <CardDescription>{project.description[language]}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
-                          <Badge key={tech} variant="secondary" className="text-xs">
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                      <div className="flex gap-2">
-                        {project.github && (
-                          <Button variant="outline" size="sm" asChild className="gap-2">
-                            <a href={project.github} target="_blank" rel="noopener noreferrer">
-                              <Github className="w-4 h-4" />
-                              {t.projects.code}
-                            </a>
-                          </Button>
-                        )}
-                        {project.link && (
-                          <Button variant="outline" size="sm" asChild className="gap-2">
-                            <a href={project.link} target="_blank" rel="noopener noreferrer">
-                              <ExternalLink className="w-4 h-4" />
-                              {t.projects.demo}
-                            </a>
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="container mx-auto px-4 py-20 bg-secondary/10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-2xl mx-auto text-center"
-        >
-          <h2 className="text-4xl font-bold mb-6">{t.contact.title}</h2>
-          <p className="text-xl text-muted-foreground mb-8">
-            {t.contact.subtitle}
-          </p>
-
-          <Card>
-            <CardContent className="pt-6">
-              <div className="space-y-4">
-                <Button asChild size="lg" className="w-full gap-2">
-                  <a href="mailto:samuel.tesson@epitech.eu">
-                    <Mail className="w-5 h-5" />
-                    samuel.tesson@epitech.eu
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+                {t.hero.role}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild size="lg" className="h-11">
+                  <a href="/cv.pdf" download>
+                    <Download className="size-4" />
+                    {t.hero.downloadCV}
                   </a>
                 </Button>
+                <Button asChild variant="outline" size="lg" className="h-11">
+                  <a href="#contact">
+                    <Mail className="size-4" />
+                    {t.hero.contactMe}
+                  </a>
+                </Button>
+              </div>
+            </div>
 
-                <Separator />
+            {/* Featured project figures */}
+            <Card className="gap-0 overflow-hidden py-0">
+              <div className="flex items-center gap-2 border-b border-border px-5 py-3 font-mono text-xs text-muted-foreground">
+                <span className="size-1.5 rounded-full bg-brand" aria-hidden />
+                {t.hero.highlight}
+              </div>
+              <div className="divide-y divide-border">
+                {t.hero.figures.map((figure, index) => (
+                  <div key={figure.value} className="px-5 py-5">
+                    <p className={`text-4xl font-medium tracking-tight tabular-nums ${index === 0 ? "text-brand" : ""}`}>
+                      {figure.value}
+                    </p>
+                    <p className="mt-2 text-sm text-muted-foreground">{figure.label}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="border-t border-border bg-secondary/60 px-5 py-3 font-mono text-xs text-muted-foreground">
+                Angular · .NET 8 · Oracle 12c
+              </div>
+            </Card>
+          </motion.div>
+        </header>
 
-                <div className="flex justify-center gap-4">
-                  <Button variant="outline" size="icon" asChild>
-                    <a href="https://github.com/SamTess" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                      <Github className="w-5 h-5" />
-                    </a>
-                  </Button>
-                  <Button variant="outline" size="icon" asChild>
-                    <a href="https://linkedin.com/in/samuel-tesson" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                      <Linkedin className="w-5 h-5" />
-                    </a>
-                  </Button>
+        <Section id="about" title={t.about.title}>
+          <div className="max-w-3xl space-y-6 text-lg leading-relaxed text-muted-foreground">
+            <p>{t.about.description1}</p>
+            <p>{t.about.description2}</p>
+          </div>
+        </Section>
+
+        <Section id="experience" title={t.experience.title}>
+          <div className="space-y-4">
+            {experiences.map((exp) => (
+              <ExperienceCard key={exp.id} experience={exp} />
+            ))}
+          </div>
+        </Section>
+
+        <Section id="projects" title={t.projects.title} description={t.projects.description}>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </Section>
+
+        <Section id="skills" title={t.skills.title}>
+          <div className="grid gap-10 sm:grid-cols-3">
+            {skillGroups.map((group) => (
+              <div key={group.title}>
+                <h3 className="text-sm font-medium">{group.title}</h3>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <Badge key={skill} variant="secondary" className="px-2.5 py-1 text-sm font-normal">
+                      {skill}
+                    </Badge>
+                  ))}
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-border">
-        <div className="container mx-auto px-4 py-8">
-          {/* year is computed at build time on the static export, so it can differ from the client's */}
-          <div className="text-center text-muted-foreground" suppressHydrationWarning>
-            {language === 'fr'
-                ? `© ${new Date().getFullYear()} Samuel Tesson. Tous droits réservés.`
-                : `© ${new Date().getFullYear()} Samuel Tesson. All rights reserved.`
-            }
+            ))}
           </div>
-        </div>
-      </footer>
-    </div>
+        </Section>
+
+        <Section id="education" title={t.education.title}>
+          <div className="space-y-4">
+            {educationList.map((edu) => (
+              <EducationCard key={edu.id} education={edu} />
+            ))}
+          </div>
+        </Section>
+
+        <Section id="contact" title={t.contact.title} description={t.contact.subtitle}>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg" className="h-11">
+              <a href={`mailto:${EMAIL}`}>
+                <Mail className="size-4" />
+                {EMAIL}
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-11">
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                <Github className="size-4" />
+                GitHub
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-11">
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                <Linkedin className="size-4" />
+                LinkedIn
+              </a>
+            </Button>
+          </div>
+        </Section>
+
+        <footer className="border-t border-border">
+          {/* year is computed at build time on the static export, so it can differ from the client's */}
+          <div
+            className="mx-auto max-w-5xl px-6 py-8 font-mono text-xs text-muted-foreground"
+            suppressHydrationWarning
+          >
+            © {new Date().getFullYear()} Samuel Tesson. {t.footer.rights}
+          </div>
+        </footer>
+      </div>
+    </MotionConfig>
   );
 }

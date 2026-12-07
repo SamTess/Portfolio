@@ -1,49 +1,24 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
+import { Card } from "@/components/ui/card";
+import { EntryHeader } from "@/components/ExperienceCard";
+import { Education } from "@/data/education";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-interface EducationCardProps {
-  degree: string;
-  institution: string;
-  period: string;
-  description?: string;
-  delay?: number;
-}
+export function EducationCard({ education }: { education: Education }) {
+  const { language } = useLanguage();
 
-export function EducationCard({
-  degree,
-  institution,
-  period,
-  description,
-  delay = 0
-}: EducationCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
-    >
-      <Card>
-        <CardHeader>
-          <div className="flex justify-between items-start">
-            <div>
-              <CardTitle className="text-2xl">{degree}</CardTitle>
-              <CardDescription className="text-base mt-1">
-                {institution}
-              </CardDescription>
-            </div>
-            <Badge variant="outline">{period}</Badge>
-          </div>
-        </CardHeader>
-        {description && (
-          <CardContent>
-            <p className="text-muted-foreground">{description}</p>
-          </CardContent>
-        )}
-      </Card>
-    </motion.div>
+    <Card className="gap-4 p-6">
+      <EntryHeader
+        logo={education.logo}
+        title={education.degree[language]}
+        subtitle={education.school[language]}
+        period={education.period[language]}
+      />
+      <p className="text-sm leading-relaxed text-muted-foreground sm:ml-16">
+        {education.description[language]}
+      </p>
+    </Card>
   );
 }

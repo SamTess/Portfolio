@@ -1,53 +1,57 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { Card } from "@/components/ui/card";
+import { Experience } from "@/data/experiences";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-interface ExperienceCardProps {
+interface EntryHeaderProps {
+  logo?: string;
   title: string;
-  company: string;
-  location?: string;
+  subtitle: string;
   period: string;
-  responsibilities: string[];
-  delay?: number;
 }
 
-export function ExperienceCard({
-  title,
-  company,
-  location,
-  period,
-  responsibilities,
-  delay = 0
-}: ExperienceCardProps) {
+// Shared by experience and education entries
+export function EntryHeader({ logo, title, subtitle, period }: EntryHeaderProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
-    >
-      <Card className="hover:shadow-lg transition-shadow">
-        <CardHeader>
-          <div className="flex justify-between items-start">
-            <div>
-              <CardTitle className="text-2xl">{title}</CardTitle>
-              <CardDescription className="text-base mt-1">
-                {company}{location && ` • ${location}`}
-              </CardDescription>
-            </div>
-            <Badge variant="outline">{period}</Badge>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <ul className="space-y-2 text-muted-foreground">
-            {responsibilities.map((responsibility, index) => (
-              <li key={index}>• {responsibility}</li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
-    </motion.div>
+    <div className="flex items-start gap-4">
+      {logo && (
+        <Image
+          src={logo}
+          alt=""
+          width={48}
+          height={48}
+          className="size-12 shrink-0 rounded-lg border border-border bg-white object-contain p-1"
+        />
+      )}
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <h3 className="text-lg font-medium leading-snug">{title}</h3>
+          <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">{period}</span>
+        </div>
+        <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
+      </div>
+    </div>
+  );
+}
+
+export function ExperienceCard({ experience }: { experience: Experience }) {
+  const { language } = useLanguage();
+
+  return (
+    <Card className="gap-4 p-6">
+      <EntryHeader
+        logo={experience.logo}
+        title={experience.role[language]}
+        subtitle={experience.company[language]}
+        period={experience.period[language]}
+      />
+      <ul className="list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-foreground/30 sm:ml-16">
+        {experience.description[language].map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+    </Card>
   );
 }
