@@ -22,7 +22,7 @@ const LINKEDIN_URL = "https://linkedin.com/in/samuel-tesson";
 const EMAIL = "samuel.tesson@epitech.eu";
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navLinks = [
@@ -137,7 +137,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg" className="h-11">
-                  <a href="/cv.pdf" download>
+                  <a href={language === "en" ? "/cv-en.pdf" : "/cv.pdf"} download>
                     <Download className="size-4" />
                     {t.hero.downloadCV}
                   </a>

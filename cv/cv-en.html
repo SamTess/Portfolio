@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Samuel Tesson - CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --brand: #0f766e;
+    --ink: #111827;
+    --muted: #4b5565;
+    --faint: #6b7280;
+    --line: rgb(17 24 39 / 0.1);
+    --panel: #f5f7fa;
+    --chip: #eceff4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; }
+  body {
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 8.2pt;
+    line-height: 1.4;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+
+  .page { width: 210mm; height: 296.5mm; overflow: hidden; display: grid; grid-template-columns: 1fr 64mm; }
+  main { padding: 12mm 9mm 10mm 13mm; }
+  aside { background: var(--panel); border-left: 1px solid var(--line); padding: 12mm 9mm 10mm 8mm; }
+
+  /* header */
+  .head { display: flex; gap: 6mm; align-items: center; padding-bottom: 5mm; border-bottom: 1px solid var(--line); }
+  .head img { width: 22mm; height: 27mm; object-fit: cover; border-radius: 3mm; }
+  .eyebrow { font-size: 7.6pt; color: var(--faint); }
+  h1 { font-size: 26pt; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 1.5mm; display: flex; align-items: center; gap: 2.5mm; }
+  h1 .dot { width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--brand); }
+  .role { font-size: 10.5pt; color: var(--muted); margin-top: 2mm; }
+
+  /* sections */
+  section { margin-top: 4.6mm; }
+  h2 { font-size: 10.5pt; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 2mm; }
+  aside section:first-child { margin-top: 0; }
+  aside h2 { font-size: 9.5pt; }
+  p.lead { color: var(--muted); font-size: 8.4pt; }
+
+  .entry + .entry { margin-top: 3mm; }
+  .entry-top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .entry-title { font-weight: 500; font-size: 9.2pt; }
+  .entry-sub { color: var(--muted); }
+  .date { font-size: 7.4pt; color: var(--faint); white-space: nowrap; }
+  ul { list-style: none; margin-top: 1mm; }
+  li { padding-left: 3.2mm; color: var(--muted); }
+  li + li { margin-top: 0.4mm; }
+  /* in-flow marker: a positioned one is written after the page text in the PDF, which breaks ATS reading order */
+  li::before { content: ""; display: inline-block; vertical-align: middle; width: 1.1mm; height: 1px; margin: 0 1.7mm 0.3mm -2.8mm; background: var(--faint); }
+  strong { font-weight: 500; color: var(--ink); }
+
+  .feature { border: 1px solid var(--line); border-radius: 2.5mm; padding: 3mm 4mm; }
+  .tag { font-size: 7.2pt; color: var(--brand); display: flex; align-items: center; gap: 1.5mm; margin-bottom: 1mm; }
+  .tag::before { content: ""; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--brand); }
+  .stack { font-size: 7.2pt; color: var(--faint); margin-top: 1.8mm; }
+
+  .projects .entry + .entry { margin-top: 1.4mm; }
+
+  /* aside */
+  .contact { list-style: none; margin: 0; }
+  .contact li { padding-left: 0; color: var(--ink); font-size: 8pt; }
+  .contact li::before { display: none; }
+  .contact li + li { margin-top: 0.8mm; }
+  .contact .k { display: block; font-size: 6.8pt; color: var(--faint); }
+
+  .group + .group { margin-top: 2.4mm; }
+  .group h3 { font-size: 7.6pt; font-weight: 500; color: var(--muted); margin-bottom: 0.6mm; }
+  .skills { font-size: 8pt; }
+
+  .edu + .edu { margin-top: 2.4mm; }
+  .edu .t { font-weight: 500; font-size: 8.4pt; line-height: 1.3; }
+  .edu .s { color: var(--muted); font-size: 7.8pt; }
+  .edu .n { color: var(--brand); font-size: 7.4pt; }
+
+  .plain { list-style: none; margin: 0; }
+  .plain li { padding-left: 0; font-size: 8pt; color: var(--ink); }
+  .plain li::before { display: none; }
+  .plain .mono { color: var(--faint); font-size: 7.2pt; }
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <header class="head">
+      <img src="photo.jpg" alt="Samuel Tesson">
+      <div>
+        <p class="eyebrow mono">Epitech Nantes, 4th year · MSc Cybersecurity, Heriot-Watt</p>
+        <h1>Samuel Tesson <span class="dot"></span></h1>
+        <p class="role">Cybersecurity engineer · low-level, networking and cloud</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p class="lead">I specialise in systems-side security: low-level programming, networking and cloud infrastructure. As project lead on Orion, our final-year project, I build eBPF and ETW detection agents, mTLS-encrypted telemetry and the infrastructure that deploys them. My roles at AS 24 and Crédit Mutuel Leasing taught me to ship and monitor code in production.</p>
+    </section>
+
+    <section>
+      <h2>Final-year project</h2>
+      <div class="feature">
+        <p class="tag mono">Epitech EIP · project lead</p>
+        <div class="entry-top">
+          <span class="entry-title">Orion, infrastructure defense platform</span>
+        </div>
+        <p class="entry-sub">Unified monitoring of Linux cloud servers and Windows identity</p>
+        <ul>
+          <li>Lead the team and contribute to every module of the platform</li>
+          <li>Low-level agents in Go: <strong>eBPF</strong> on Linux, <strong>ETW</strong> on Windows</li>
+          <li><strong>mTLS</strong>-encrypted telemetry hub, <strong>gRPC</strong> gateway to ClickHouse</li>
+          <li>Sigma rule detection, with a target of under 30 s to block an anomaly</li>
+          <li>Infrastructure deployed with <strong>Kubernetes</strong> and <strong>Terraform</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Professional experience</h2>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Software Engineer, internship</span>
+          <span class="date mono">04/2026 – 08/2026</span>
+        </div>
+        <p class="entry-sub">AS 24, Saint-Herblain</p>
+        <ul>
+          <li>Full software development lifecycle, focusing on application security and monitoring</li>
+          <li>New features, hotfixes for production incidents and refactoring to reduce technical debt</li>
+          <li>End-to-end observability for the customer portal: performance, system health and proactive issue detection</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Software Engineer, internship then contract</span>
+          <span class="date mono">08/2024 – 12/2024 · 08/2025</span>
+        </div>
+        <p class="entry-sub">Crédit Mutuel Leasing, Nantes · PAMOA application</p>
+        <ul>
+          <li>Designed and shipped, on my own, a steering application for the ULIS project (150,000+ man-days) in Angular, .NET 8 and Oracle 12c</li>
+          <li>Data migration and security, permissions and authentication management</li>
+          <li>Automated dashboards and PDF/Excel exports: <strong>30%+ time saved</strong> for the team</li>
+          <li>Contract: multi-project support, forecasting indicators and capacity planning</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Teaching Assistant</span>
+          <span class="date mono">02/2025 – 03/2026</span>
+        </div>
+        <p class="entry-sub">Epitech Nantes</p>
+        <ul>
+          <li>Technical and methodological follow-up of student projects, workshops and training sessions</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Store Employee</span>
+          <span class="date mono">06/2022 – 08/2023</span>
+        </div>
+        <p class="entry-sub">Action, Nantes</p>
+        <ul>
+          <li>Inventory management, checkout and coordination of a small team on the floor</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="projects">
+      <h2>Epitech projects</h2>
+      <div class="entry">
+        <div class="entry-top"><span class="entry-title">Zappy</span><span class="date mono">C · C++ · TCP</span></div>
+        <p class="entry-sub">Multiplayer network game: C server (TCP sockets, poll), C++ graphical client and autonomous AI</p>
+      </div>
+      <div class="entry">
+        <div class="entry-top"><span class="entry-title">AREA</span><span class="date mono">Java 21 · Spring Boot · Docker</span></div>
+        <p class="entry-sub">IFTTT-like automation platform: REST API, OAuth2, web and mobile clients</p>
+      </div>
+      <div class="entry">
+        <div class="entry-top"><span class="entry-title">Raytracer</span><span class="date mono">C++</span></div>
+        <p class="entry-sub">Ray tracing renderer with configurable scenes (camera, primitives, lights)</p>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <section>
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><span class="k mono">Phone</span><a href="tel:+33770744825">+33 7 70 74 48 25</a></li>
+        <li><span class="k mono">Email</span><a href="mailto:samuel.tesson@epitech.eu">samuel.tesson@epitech.eu</a></li>
+        <li><span class="k mono">Location</span>Nantes, France</li>
+        <li><span class="k mono">Portfolio</span><a href="https://samtess.github.io">samtess.github.io</a></li>
+        <li><span class="k mono">GitHub</span><a href="https://github.com/SamTess">github.com/SamTess</a></li>
+        <li><span class="k mono">LinkedIn</span><a href="https://linkedin.com/in/samuel-tesson">linkedin.com/in/samuel-tesson</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="group">
+        <h3>Low-level & systems</h3>
+        <p class="skills">C, C++, Go, eBPF, ETW, Linux, Bash, PowerShell</p>
+      </div>
+      <div class="group">
+        <h3>Networking & security</h3>
+        <p class="skills">TCP/IP, Sockets, gRPC, mTLS, Wireshark, Nmap, Burp Suite, Metasploit, OWASP Top 10, Active Directory</p>
+      </div>
+      <div class="group">
+        <h3>Cloud & DevOps</h3>
+        <p class="skills">Docker, Kubernetes, Terraform, Ansible, Jenkins, ClickHouse, Observability, Git</p>
+      </div>
+      <div class="group">
+        <h3>Application development</h3>
+        <p class="skills">Angular, TypeScript, React, Next.js, .NET 8, C#, Java 21, Spring Boot, Oracle, PostgreSQL</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu">
+        <p class="t">MSc Computer Science for Cybersecurity</p>
+        <p class="s">Heriot-Watt University, Edinburgh</p>
+        <p class="n mono">Since 2026 · NCSC (GCHQ) certified</p>
+      </div>
+      <div class="edu">
+        <p class="t">Expert in IT & Software Engineering (Master's level, RNCP 7)</p>
+        <p class="s">Epitech Nantes</p>
+        <p class="date mono">2023 – 2028</p>
+      </div>
+      <div class="edu">
+        <p class="t">Teaching & Coaching Certificate</p>
+        <p class="s">Ionis-STM</p>
+        <p class="date mono">2024 – 2026</p>
+      </div>
+      <div class="edu">
+        <p class="t">Bachelor's in Physics, Mechanics</p>
+        <p class="s">University of Nantes</p>
+        <p class="date mono">2020 – 2023</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <ul class="plain">
+        <li>French <span class="mono">native</span></li>
+        <li>English <span class="mono">B2 · TOEIC 865</span></li>
+        <li>Spanish <span class="mono">A2</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Interests</h2>
+      <p class="s" style="color: var(--muted)">Scuba diving, kayaking, video games, reading</p>
+    </section>
+  </aside>
+</div>
+</body>
+</html>
