@@ -30,6 +30,7 @@ export const educationList: Education[] = [
       fr: "Heriot-Watt University • Édimbourg",
       en: "Heriot-Watt University • Edinburgh"
     },
+    logo: "/images/companies/heriot-watt.png",
     period: {
       fr: "Depuis 2026",
       en: "Since 2026"

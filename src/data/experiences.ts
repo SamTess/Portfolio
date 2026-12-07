@@ -30,6 +30,7 @@ export const experiences: Experience[] = [
       fr: "AS 24 • Saint-Herblain",
       en: "AS 24 • Saint-Herblain"
     },
+    logo: "/images/companies/as24.png",
     period: {
       fr: "Avr 2026 - Août 2026",
       en: "April 2026 - August 2026"
